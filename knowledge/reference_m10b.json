@@ -1,0 +1,72 @@
+{
+  "retrieval": [
+    {
+      "query": "What calendar applies to rainfed onion in Nashik?",
+      "documents": [
+        "nashik-windows"
+      ]
+    },
+    {
+      "query": "देर से अक्टूबर में सिंचित चना कहाँ है? देवास का समय बताएं।",
+      "documents": [
+        "dewas-windows"
+      ]
+    },
+    {
+      "query": "When does field preparation turn into spring sugarcane planting in Karnal?",
+      "documents": [
+        "karnal-windows"
+      ]
+    },
+    {
+      "query": "लुधियाना में सिंचाई वाली कपास कब शुरू होती है?",
+      "documents": [
+        "ludhiana-windows"
+      ]
+    },
+    {
+      "query": "What OC band does PAU assign a soil with 0.45 percent organic carbon in Punjab?",
+      "documents": [
+        "punjab-soil-carbon"
+      ]
+    },
+    {
+      "query": "हरिद्वार में बिना सिंचाई मूंगफली की अवधि",
+      "documents": [
+        "haridwar-windows"
+      ]
+    },
+    {
+      "query": "When can monsoon soybean be established in Kota?",
+      "documents": [
+        "kota-windows"
+      ]
+    },
+    {
+      "query": "हरदोई में बरसात पर आधारित मक्का और मूंगफली किस महीने बोते हैं?",
+      "documents": [
+        "hardoi-windows"
+      ]
+    },
+    {
+      "query": "आगरा में आलू के लिए शीतलहर के समय किस जोखिम पर ध्यान दें?",
+      "documents": [
+        "agra-potato"
+      ]
+    },
+    {
+      "query": "Where is Coimbatore covered by the Tamil Nadu water contingency plan?",
+      "documents": [
+        "coimbatore-windows"
+      ]
+    },
+    {
+      "query": "How many lunar satellites orbit Neptune?",
+      "documents": []
+    },
+    {
+      "query": "समुद्री डॉल्फिन की आवाज कैसे रिकॉर्ड करें?",
+      "documents": []
+    }
+  ]
+}

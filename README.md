@@ -1,815 +1,234 @@
-# EcoReason AI 🌱
+# EcoReason AI 2.0
 
-## AI Biodiversity Intelligence & Environmental Reasoning Engine
+EcoReason AI is a local agricultural decision-support application for Indian farms. It combines district crop calendars, soil and weather screening, satellite imagery, farm scenarios, and an English–Hindi Copilot. The dashboard presents the source, date, and uncertainty behind each assessment.
 
-EcoReason AI is an AI-powered environmental intelligence system designed to reason about biodiversity, soil, water, land use, climate and human-impact conditions.
+![EcoReason AI overview with a demonstration farm](docs/screenshots/01-dashboard.png)
 
-The system combines **structured environmental state, multi-metric reasoning, conversational memory, scientific retrieval, vector search and AI-assisted synthesis** to produce actionable, evidence-grounded recommendations.
+## The agricultural problem
 
-The goal is to behave like an **AI environmental scientist rather than a generic chatbot**.
+Crop planning requires evidence that often lives in separate district publications, laboratory reports, weather feeds, satellite catalogs, and market records. These sources differ in units, freshness, and geographic coverage. Farmers and advisers need to see where the sources agree, where farm inputs are missing, and which conclusions the available evidence supports.
 
----
+EcoReason AI connects these sources through validated API contracts. It combines deterministic screening with optional hosted vision and tool routing, local retrieval with citations, and a scenario model whose inputs remain visible to the user.
 
-## 🎯 Problem
+## Capabilities
 
-Environmental problems are interconnected.
+- **Regional crop and soil intelligence** compares district sowing seasons and irrigation requirements, then applies documented soil and crop profiles where available.
+- **Climate and market intelligence** screens forecast or supplied weather observations, summarizes NASA POWER history, and reports the arrival dates and units of mandi records where available. Profitability uses explicitly supplied assumptions.
+- **Crop disease screening** checks image quality locally, sends a sanitized image to Groq with explicit consent, and matches validated model findings to curated evidence.
+- **Sentinel-2 intelligence** validates farm boundaries, discovers scenes and processes aligned band windows to compute NDVI, NDMI, and EVI.
+- **Digital Twin and optimization** save farm snapshots and compare what-if scenarios using explicit economics, resource assumptions, regional eligibility, and EcoScore.
+- **Agricultural Copilot and reports** use an allowlisted tool dispatcher, bilingual results, citation-backed knowledge retrieval, and browser-generated PDF reports.
 
-For example:
+## Architecture
+
+```mermaid
+flowchart LR
+    UI["React dashboard"] --> API["FastAPI and Pydantic"]
+    UI --> PDF["Browser PDF reports"]
+    API --> Farm["Farms and snapshots"]
+    Farm --> DB[("SQLite")]
+    API --> Rules["Agronomy, climate, market and scenario services"]
+    Rules --> Registry["Versioned district registry"]
+    API --> Geo["Sentinel-2 discovery and raster analysis"]
+    API --> Vision["Consent-gated vision screening"]
+    API --> Copilot["Copilot tool dispatcher"]
+    Copilot --> Rules
+    Copilot --> KB["Local knowledge retrieval"]
+    KB --> Index[("FTS5 and optional FAISS")]
+    Rules --> HTTP["Bounded HTTPX provider adapters"]
+    Geo --> HTTP
+    Vision --> HTTP
+    Copilot --> HTTP
+```
+
+### Agentic AI workflow
+
+```mermaid
+flowchart LR
+    Q["Hindi or English request"] --> Intent["Explicit tool or local intent match"]
+    Intent -->|Ambiguous with consent| Route["Optional Groq JSON route"]
+    Intent -->|Known intent or fallback| Validate["Allowlisted tool validation"]
+    Route --> Validate
+    Validate --> Check["Validate tool inputs and provider consent"]
+    Check --> Run["Execute bounded application tools"]
+    Run --> Answer["Deterministic answer, status and citations"]
+```
+
+### Retrieval pipeline
+
+```mermaid
+flowchart LR
+    Sources["Curated bilingual summaries and source metadata"] --> Chunks["Normalize, chunk and deduplicate"]
+    Chunks --> FTS[("SQLite FTS5")]
+    Chunks --> Embed["Optional local MiniLM CPU embeddings"]
+    Embed --> FAISS[("Persistent incremental FAISS index")]
+    Query["Knowledge query"] --> FTS
+    FTS --> Rank["Keyword ranking and lexical evidence gate"]
+    FAISS -->|Opt-in hybrid| Rank
+    Rank --> Evidence["Source-linked passages or insufficient evidence"]
+```
+
+Keyword retrieval is the default. The opt-in hybrid pipeline uses lexical evidence before consulting its dense index. The model and index can be provisioned locally.
+
+### Satellite workflow
+
+```mermaid
+flowchart LR
+    Boundary["Validate GeoJSON boundary"] --> Consent["Confirm catalog consent"]
+    Consent --> STAC["Discover Sentinel-2 L2A scenes"]
+    STAC --> Read["Read bounded Planetary Computer band windows"]
+    Read --> Align["Align bands and mask invalid or cloudy pixels"]
+    Align --> Compute["Calculate NDVI, NDMI and EVI"]
+    Compute --> Render["Show coverage, provenance, overlays and comparisons"]
+```
+
+See [architecture details](ARCHITECTURE.md) for service boundaries, cache behavior, provider constraints, and isolation limitations.
+
+## Dashboard
+
+| Crop intelligence | Crop disease screening |
+| --- | --- |
+| ![Crop recommendation with regional evidence](docs/screenshots/02-crop-soil-intelligence.png) | ![Crop disease scanner with local screening](docs/screenshots/04-disease-detection.png) |
+| **Satellite intelligence** | **Agricultural Copilot** |
+| ![Satellite boundary tools](docs/screenshots/05-satellite-intelligence.png) | ![Copilot with sourced agricultural evidence](docs/screenshots/08-ai-copilot.png) |
+
+More views: [climate and market](docs/screenshots/03-climate-market.png), [Digital Twin](docs/screenshots/06-digital-twin.png), [optimization](docs/screenshots/07-crop-optimization.png), and [mobile dashboard](docs/screenshots/09-mobile-dashboard.png).
+
+The screenshots use a demonstration farm. Optional services show the results available in the recorded session. The disease screenshot uses local preflight, and the market feed remains unverified.
+
+## Regional coverage
+
+The `india-regional-v1` registry covers **8 states, 9 districts, and 12 crop groups**. Coverage means at least one sourced crop calendar in a district. Numeric profiles have narrower coverage.
+
+| State | Verified districts |
+| --- | --- |
+| Uttar Pradesh | Agra, Hardoi |
+| Uttarakhand | Haridwar |
+| Punjab | Ludhiana |
+| Haryana | Karnal |
+| Rajasthan | Kota |
+| Madhya Pradesh | Dewas |
+| Maharashtra | Nashik |
+| Tamil Nadu | Coimbatore |
+
+Crop groups include wheat, rice, sugarcane, mustard, potato, maize, cotton, soybean, groundnut, chickpea, millets, and onion. See [district references and applicability](DATA_SOURCES.md#milestone-10b-district-registry).
+
+## Evaluation
+
+The regional retrieval benchmark used **12 editorial queries in English and Hindi**, including two out-of-domain controls. Warm timings exclude model startup.
+
+| Retrieval mode | Recall@1 | Recall@5 | MRR@5 | Correct abstentions | Median / p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Keyword | 0.80 | 1.00 | 0.9000 | 2/2 | 5.31 / 7.06 ms |
+| Semantic | 0.10 | 0.20 | 0.1500 | 0/2 | 94.33 / 119.46 ms |
+| Hybrid | 0.50 | 1.00 | 0.7333 | 2/2 | 72.76 / 84.59 ms |
+
+| Check | Observed result | Evidence scope |
+| --- | --- | --- |
+| Deterministic Copilot routing | 24/26 expected routes | Editorial reference set |
+| Hosted Copilot routing | 3/3 expected routes in the final smoke run | Two knowledge turns and one soil turn |
+| Hosted crop vision | 3.06–5.68 s across three completed image requests | Small licensed-image smoke set |
+| Planetary Computer raster reads | 17.14 s cold and 313 ms warm | One documented Sentinel-2 benchmark box |
+| AGMARKNET | Local unavailable-data workflow verified | Authenticated prices and live latency pending |
+
+The retrieval scores measure reference agreement. The vision smoke runs establish integration behavior. Diagnostic classification accuracy, calibrated confidence, field outcomes, and production throughput remain unmeasured. See [results and evaluation methods](EVALUATION.md).
+
+## Technology stack and repository layout
+
+| Layer | Technology |
+| --- | --- |
+| Dashboard | React, TypeScript, Vite, Leaflet, Recharts, jsPDF |
+| API and persistence | Python 3.11, FastAPI, Pydantic, HTTPX, SQLite |
+| Retrieval | SQLite FTS5, optional Sentence Transformers and FAISS |
+| Imagery | Pillow, NumPy, Rasterio, Shapely, PyProj |
+| Verification | pytest, Vitest, Testing Library, Playwright and Edge |
 
 ```text
-Low Soil Organic Carbon
-        +
-Low Rainfall
-        +
-Monoculture
-        +
-Low Species Richness
-        ↓
-Soil-water stress
-        +
-Habitat diversity loss
-        ↓
-Biodiversity pressure
+ecoreason_api/       FastAPI app, services, providers and repositories
+src/                 React dashboard and API client
+knowledge/           Curated sources, regional registry and evaluation queries
+scripts/             Evaluations, benchmarks and browser checks
+tests/               Backend regression tests
+docs/                Screenshots and demonstration materials
+app.py               Legacy Streamlit entry point
 ```
 
-A useful environmental intelligence system therefore needs to reason across multiple variables instead of generating a recommendation from a single metric.
+## Run locally
 
-EcoReason AI was designed around this principle.
-
----
-
-# 🏗️ System Architecture
-
-```text
-┌──────────────────────────────────────────────────────────────┐
-│                         USER INPUT                           │
-│                                                              │
-│          Natural Language / Environmental Information       │
-└──────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
-┌──────────────────────────────────────────────────────────────┐
-│                    INPUT / STATE EXTRACTION                  │
-│                                                              │
-│  Extract environmental values from the conversation         │
-│  and maintain a structured EnvironmentalState                │
-└──────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
-┌──────────────────────────────────────────────────────────────┐
-│                   CONVERSATION MEMORY                        │
-│                                                              │
-│  EnvironmentalState + conversation history                   │
-│  Session-level contextual memory                              │
-└──────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
-                    ┌──────────────────────┐
-                    │ Required data        │
-                    │ available?           │
-                    └──────────┬───────────┘
-                               │
-                     ┌─────────┴─────────┐
-                     │                   │
-                    NO                  YES
-                     │                   │
-                     ▼                   ▼
-          ┌──────────────────┐   ┌──────────────────────────┐
-          │ Clarification    │   │ Environmental State      │
-          │ Question         │   │ Pydantic Model           │
-          └──────────────────┘   └─────────────┬────────────┘
-                                               │
-                                               ▼
-┌──────────────────────────────────────────────────────────────┐
-│                  MULTI-METRIC REASONING                      │
-│                                                              │
-│  Soil ↔ Water                                               │
-│  Land Use ↔ Biodiversity                                    │
-│  Deforestation ↔ Habitat Fragmentation                      │
-│                                                              │
-│  Deterministic environmental risk detection                  │
-└──────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
-┌──────────────────────────────────────────────────────────────┐
-│                  SCIENTIFIC RETRIEVAL                        │
-│                                                              │
-│     ┌─────────────────────┐     ┌──────────────────────┐    │
-│     │ Local FAISS Vector  │     │ Scientific Web       │    │
-│     │ Knowledge Base      │     │ Retrieval             │    │
-│     └──────────┬──────────┘     └──────────┬───────────┘    │
-│                │                           │                │
-│                └─────────────┬─────────────┘                │
-│                              ▼                              │
-│                    Retrieved Evidence                       │
-└──────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
-┌──────────────────────────────────────────────────────────────┐
-│                  RECOMMENDATION ENGINE                       │
-│                                                              │
-│  What to do                                                 │
-│  Why it works                                               │
-│  Impacted environmental metrics                             │
-│  Expected time horizon                                      │
-│  Supporting evidence                                        │
-└──────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
-┌──────────────────────────────────────────────────────────────┐
-│                  FINAL AI RESPONSE                            │
-│                                                              │
-│       Actionable + Explainable + Evidence-Grounded           │
-└──────────────────────────────────────────────────────────────┘
-```
-
----
-
-# 🧠 Design Principle
-
-EcoReason AI is **not an LLM-only system**.
-
-The reasoning pipeline is:
-
-```text
-Structured Environmental State
-            +
-Deterministic Multi-Metric Reasoning
-            +
-Scientific Knowledge Retrieval
-            +
-Vector Similarity Search
-            +
-Scientific Web Retrieval
-            +
-AI-Assisted Synthesis
-```
-
-This separates environmental reasoning from natural-language generation.
-
-The structured reasoning layer identifies environmental relationships and risks, while the retrieval layer provides scientific context and the AI layer helps synthesize the final explanation.
-
----
-
-# 🌱 Multi-Metric Reasoning
-
-The core reasoning layer connects environmental variables rather than treating them independently.
-
-### Soil + Water
-
-```text
-Low Organic Carbon
-        +
-Limited Rainfall
-        ↓
-Soil-Water Stress
-```
-
-### Land Use + Biodiversity
-
-```text
-Monoculture
-        +
-Low Species Richness
-        ↓
-Habitat Diversity Loss
-```
-
-### Deforestation + Biodiversity
-
-```text
-Habitat Loss
-        +
-Low Species Richness
-        ↓
-Habitat Fragmentation Pressure
-```
-
-This allows the system to reason across several environmental variables simultaneously.
-
-The challenge identifies multi-metric reasoning as a core differentiator and requires relationships such as soil health ↔ biodiversity, water availability ↔ species survival, and land use ↔ habitat fragmentation.
-
----
-
-# 🔎 Scientific Knowledge System
-
-EcoReason AI includes a retrievable scientific knowledge layer instead of relying only on prompts.
-
-The knowledge layer uses:
-
-* Sentence Transformers
-* FAISS
-* Scientific environmental documents
-* Vector similarity search
-* Document metadata
-
-The current knowledge corpus covers:
-
-```text
-knowledge/
-│
-├── agroforestry.txt
-├── ipcc_land.txt
-├── soil_organic_matter.txt
-├── soil_water.txt
-│
-└── index/
-    ├── knowledge.faiss
-    └── metadata.json
-```
-
-The embedding model currently used is:
-
-```text
-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-```
-
-Documents are embedded and stored in a FAISS similarity index.
-
----
-
-# 📚 Knowledge Retrieval Flow
-
-```text
-Environmental Risk
-        ↓
-Scientific Query
-        ↓
-Sentence Transformer
-        ↓
-Vector Embedding
-        ↓
-FAISS Similarity Search
-        ↓
-Top Relevant Documents
-        ↓
-Scientific Context
-        ↓
-Recommendation / Explanation
-```
-
-The system can additionally perform scientific web retrieval from trusted scientific domains to supplement the local knowledge base.
-
-The challenge requires a retrievable knowledge layer using approaches such as RAG, embeddings, vector databases or structured datasets and expects the retrieval process to be clearly demonstrated.
-
----
-
-# 💬 Conversational Memory
-
-EcoReason AI includes a session-level conversational memory layer implemented through `ConversationMemory`.
-
-The memory maintains:
-
-* Current environmental state
-* Previously provided environmental measurements
-* Conversation history
-
-Example:
-
-```text
-User:
-My soil organic carbon is 0.3%.
-
-System:
-What is the approximate annual rainfall?
-
-User:
-Around 500 mm.
-
-System:
-What is the current land use?
-
-User:
-Monoculture wheat.
-```
-
-The system retains previously supplied information and progressively builds the environmental state.
-
-### Memory architecture
-
-```text
-User Message
-     ↓
-Environmental Values
-     ↓
-ConversationMemory
-     ↓
-EnvironmentalState
-     +
-Conversation History
-     ↓
-Reasoning
-```
-
-### Current scope
-
-Memory is currently **session-level** and is maintained in application state.
-
-It is not a persistent user database.
-
-The challenge requires multi-turn conversation, context awareness and memory handling.
-
----
-
-# ❓ Clarification System
-
-When required environmental information is missing, the system does not immediately generate a generic recommendation.
-
-Instead, it asks a targeted clarification question.
-
-For example:
-
-```text
-User:
-Biodiversity is declining on my land.
-
-System:
-What is the soil organic carbon (%)?
-```
-
-The current analysis requires key environmental information including:
-
-```text
-organic_carbon
-rainfall_mm
-land_use
-```
-
-Additional environmental variables can be supplied when available.
-
----
-
-# 🧩 Environmental State Schema
-
-Environmental information is represented using a validated Pydantic model.
-
-```python
-EnvironmentalState(
-    ph=None,
-    organic_carbon=None,
-    moisture=None,
-    rainfall_mm=None,
-    temperature_c=None,
-    land_use=None,
-    crop=None,
-    species_richness=None,
-    habitat_diversity=None,
-    pollution=None,
-    deforestation=None
-)
-```
-
-### Environmental dimensions
-
-| Category     | Variables                           |
-| ------------ | ----------------------------------- |
-| Soil         | pH, organic carbon, moisture        |
-| Climate      | rainfall, temperature               |
-| Land         | land use, crop                      |
-| Biodiversity | species richness, habitat diversity |
-| Human impact | pollution, deforestation            |
-
-The challenge specifies these environmental dimensions as part of the knowledge-system requirements.
-
----
-
-# 🗂️ Structured Knowledge Schema
-
-The project uses structured JSON files to represent environmental relationships and interventions.
-
-## `data/relationships.json`
-
-Stores relationships between environmental variables.
-
-Example:
-
-```json
-{
-  "id": "REL-001",
-  "from": ["organic_carbon", "rainfall_mm"],
-  "to": ["moisture"],
-  "relationship": "Low soil organic carbon combined with limited rainfall can reduce soil water resilience.",
-  "evidence": ["FAO-SOIL-001"]
-}
-```
-
-## `data/interventions.json`
-
-Stores intervention information.
-
-Example:
-
-```json
-{
-  "id": "INT-001",
-  "action": "Cover crops",
-  "targets": ["organic_carbon", "moisture"],
-  "mechanism": "Adds vegetation cover and organic matter while supporting soil structure.",
-  "horizon": "6–24 months",
-  "evidence": ["FAO-SOIL-001"]
-}
-```
-
----
-
-# 🌿 Recommendation Engine
-
-Recommendations are generated from detected environmental risks.
-
-Each recommendation is structured around:
-
-```text
-Recommendation
-      ↓
-Why it works
-      ↓
-Impacted metrics
-      ↓
-Expected time horizon
-      ↓
-Scientific evidence
-```
-
-Example:
-
-```text
-Recommended intervention:
-Introduce cover crops and suitable agroforestry practices.
-
-Why it works:
-Vegetative cover and organic inputs can improve soil structure,
-water retention and soil biological activity.
-
-Impacted metrics:
-organic_carbon
-moisture
-rainfall_mm
-
-Expected time horizon:
-6–24 months
-```
-
-The challenge requires recommendations to explain what to do, why it works scientifically, which metric is affected, and provide a study/report/model reference.
-
----
-
-# 🔬 Reasoning Example
-
-### Input
-
-```text
-Soil organic carbon: 0.3%
-Annual rainfall: 500 mm
-Land use: monoculture wheat
-Species richness: 12
-```
-
-### Reasoning
-
-```text
-SOC = 0.3%
-      +
-Rainfall = 500 mm
-      ↓
-Soil-water stress
-
-Monoculture
-      +
-Species richness = 12
-      ↓
-Habitat diversity loss
-```
-
-### Possible interventions
-
-```text
-Cover crops
-       +
-Agroforestry
-       +
-Intercropping
-```
-
-The system then retrieves relevant scientific material before producing the final explanation.
-
----
-
-# 📊 Output Structure
-
-The application is designed to produce structured environmental recommendations containing:
-
-```text
-Recommendation
-Impacted metrics
-Scientific mechanism
-Expected time horizon
-Supporting evidence
-```
-
-A confidence score is not currently required by the implementation because the challenge describes confidence as optional.
-
----
-
-# 🛠️ Technology Stack
-
-| Layer                | Technology                  |
-| -------------------- | --------------------------- |
-| Language             | Python 3.11                 |
-| Interface            | Streamlit                   |
-| Data validation      | Pydantic                    |
-| LLM / synthesis      | OpenAI API                  |
-| Embeddings           | Sentence Transformers       |
-| Vector database      | FAISS                       |
-| Scientific retrieval | OpenAI web search           |
-| Memory               | Custom `ConversationMemory` |
-| Structured knowledge | JSON                        |
-| Testing              | Pytest                      |
-| Version control      | Git / GitHub                |
-| CI                   | GitHub Actions              |
-| Containerization     | Docker                      |
-
----
-
-# 📁 Project Structure
-
-```text
-EcoReason-AI/
-│
-├── app.py
-├── models.py
-├── conversation.py
-├── reasoning.py
-├── rag.py
-├── rag_faiss.py
-├── recommender.py
-├── build_index.py
-│
-├── data/
-│   ├── relationships.json
-│   └── interventions.json
-│
-├── knowledge/
-│   ├── agroforestry.txt
-│   ├── ipcc_land.txt
-│   ├── soil_organic_matter.txt
-│   ├── soil_water.txt
-│   └── index/
-│       ├── knowledge.faiss
-│       └── metadata.json
-│
-├── tests/
-│   └── test_reasoning.py
-│
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-│
-├── Dockerfile
-├── .dockerignore
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── README.md
-```
-
----
-
-# ⚙️ Local Setup
-
-## 1. Clone
-
-```bash
-git clone https://github.com/shitizkumar/EcoReason-AI.git
-cd EcoReason-AI
-```
-
-## 2. Create Python environment
-
-Windows:
+Prerequisites are Python 3.11 and Node.js 22 or a compatible newer version. These commands use PowerShell from the repository root.
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m pip install -r requirements-api.txt
+npm ci
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-## 3. Install dependencies
+Install optional geospatial dependencies for raster processing and the test suite for local verification.
 
 ```powershell
-python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-geo.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
 ```
 
-## 4. Configure API key
-
-Create `.env`:
-
-```env
-OPENAI_API_KEY=your_openai_api_key_here
-```
-
-Never commit `.env`.
-
-## 5. Build the FAISS index
+Run the backend and frontend in separate terminals.
 
 ```powershell
-python build_index.py
+.\.venv\Scripts\python.exe -m uvicorn ecoreason_api.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
-
-## 6. Run the application
 
 ```powershell
-python -m streamlit run app.py
+npm run dev -- --host 127.0.0.1
 ```
 
-The application will be available on the local Streamlit server.
+Open the dashboard at `http://127.0.0.1:5173` and FastAPI's interactive reference at `http://127.0.0.1:8000/docs`.
 
----
+### Environment configuration
 
-# 🧪 Testing
+FastAPI reads the root `.env`. Process variables take precedence. The tracked [template](.env.example) documents safe defaults and controls for timeouts, concurrency, CORS, and provider limits. Put provider keys in the server environment and keep `VITE_API_BASE_URL` public.
 
-Run the automated tests:
+| Capability | Variables |
+| --- | --- |
+| Local storage | `ECOREASON_DATABASE_PATH`, optional `ECOREASON_KNOWLEDGE_DATABASE_PATH` |
+| Groq vision | `ECOREASON_VISION_PROVIDER=groq`, `ECOREASON_VISION_MODEL`, `ECOREASON_VISION_API_KEY` |
+| Groq Copilot routing | `ECOREASON_COPILOT_PROVIDER=groq`, `ECOREASON_COPILOT_MODEL`, `ECOREASON_COPILOT_API_KEY` |
+| Market feed | `ECOREASON_DATA_GOV_API_KEY` |
+| Weather and imagery | `ECOREASON_OPEN_METEO_ENABLED`, `ECOREASON_NASA_POWER_ENABLED`, `ECOREASON_GEO_PROVIDER` |
+| Optional hybrid retrieval | `ECOREASON_KNOWLEDGE_MODEL_PATH`, `ECOREASON_KNOWLEDGE_MODEL_REVISION`, `ECOREASON_KNOWLEDGE_HYBRID_ENABLED` |
 
-```powershell
-python -m pytest -q
-```
+For hybrid search, install `requirements-knowledge.txt`, provision the local multilingual MiniLM model, set its path and revision, and run `python build_index.py --hybrid`. Then set `ECOREASON_KNOWLEDGE_HYBRID_ENABLED=true` and restart.
 
-Current core reasoning tests cover:
+## API reference
 
-* Multi-metric soil/water risk detection
-* Normal environmental conditions
-* Deforestation/habitat fragmentation reasoning
+| Method and route | Purpose |
+| --- | --- |
+| `GET /health`, `GET /ready` | Service and storage probes |
+| `GET /api/v1/farms`, `POST /api/v1/farms` | Read or create local farm profiles |
+| `GET /api/v1/crops/coverage`, `POST /api/v1/crops/recommend` | District coverage and crop screening |
+| `POST /api/v1/soil/assess`, `POST /api/v1/climate/assess` | Soil and climate screening |
+| `POST /api/v1/market/prices`, `POST /api/v1/market/profitability` | Reported prices and scenario economics |
+| `GET /api/v1/disease/capabilities`, `POST /api/v1/disease/analyze` | Vision configuration and multipart screening |
+| `POST /api/v1/geospatial/scenes/search`, `POST /api/v1/geospatial/indices/from-scene` | Sentinel-2 search and index calculation |
+| `POST /api/v1/twin/snapshot`, `POST /api/v1/twin/simulate` | Farm state and what-if analysis |
+| `POST /api/v1/optimization/crops`, `POST /api/v1/sustainability/assess` | Ranking and EcoScore |
+| `POST /api/v1/copilot/chat`, `POST /api/v1/knowledge/search` | Bilingual Copilot and source retrieval |
 
-Example result:
+The running OpenAPI description includes request schemas, validation rules, and additional endpoints.
 
-```text
-3 passed
-```
+## Sources and acknowledgements
 
----
+The regional registry uses ICAR and ICAR-CRIDA district material, Tamil Nadu Agricultural University, Punjab Agricultural University, KVK Samrala, and the National Horticulture Board. Weather and remote sensing use Open-Meteo, NASA POWER, Sentinel-2, and Microsoft Planetary Computer. Market records come through Data.gov.in when authenticated access is available. See [source links, coverage and attribution](DATA_SOURCES.md), including the public crop-image licenses.
 
-# 🔄 CI/CD
+## Limitations and future scope
 
-EcoReason AI uses GitHub Actions for automated testing.
+- The deployment is local-first. Public deployment requires authentication, farm ownership isolation, and production operations validation.
+- Most new district entries supply sourced calendars. Broader numeric suitability, regional soil bands and up-to-date planting guidance require additional validation.
+- Hosted screeners and tool routing depend on model availability, consent and provider quotas. Agronomic diagnoses and interventions require local professional validation.
+- Authenticated AGMARKNET coverage and latency remain pending. Historical prices retain their reporting dates.
+- Future work includes independent field evaluation, region-by-region source refreshes, calibrated abstention, and authenticated shared deployment.
 
-The current CI pipeline:
+## Demonstration
 
-```text
-Git Push / Pull Request
-          │
-          ▼
-┌──────────────────────┐
-│ Checkout Repository  │
-└──────────┬───────────┘
-           ▼
-┌──────────────────────┐
-│ Python 3.11          │
-└──────────┬───────────┘
-           ▼
-┌──────────────────────┐
-│ Install Test         │
-│ Dependencies         │
-└──────────┬───────────┘
-           ▼
-┌──────────────────────┐
-│ Verify Environment   │
-└──────────┬───────────┘
-           ▼
-┌──────────────────────┐
-│ Run Pytest           │
-└──────────┬───────────┘
-           ▼
-       ✅ CI Pass
-```
+The 4:30 walkthrough was recorded in Microsoft Edge at 1080p. The local export is `artifacts/EcoReason_AI_Demo.mp4`. Video distribution is handled through [GitHub Releases](https://github.com/shitizkumar/EcoReason-AI/releases).
 
-The workflow is defined in:
-
-```text
-.github/workflows/ci.yml
-```
-
-The CI pipeline currently runs successfully on the `main` branch.
-
----
-
-# 🐳 Docker
-
-The application is containerized using Docker.
-
-### Build
-
-```bash
-docker build -t ecoreason-ai .
-```
-
-### Run
-
-```bash
-docker run --env-file .env -p 8501:8501 ecoreason-ai
-```
-
-The application listens on:
-
-```text
-http://localhost:8501
-```
-
-The Docker image provides a reproducible runtime environment independent of the local Python installation.
-
-### Docker exclusions
-
-The `.dockerignore` prevents sensitive and unnecessary files from entering the image:
-
-```text
-.env
-.venv/
-.git/
-.github/
-__pycache__/
-.pytest_cache/
-```
-
----
-
-# 🔐 Security
-
-API credentials are supplied through environment variables.
-
-Sensitive files are excluded from Git:
-
-```text
-.env
-.venv/
-__pycache__/
-*.pyc
-```
-
-No API key should be committed to the repository.
-
----
-
-# 🎯 Challenge Alignment
-
-| Challenge Area              | EcoReason AI Implementation                                |
-| --------------------------- | ---------------------------------------------------------- |
-| Knowledge system            | FAISS + scientific documents + structured JSON             |
-| Soil health                 | SOC, moisture, pH state representation                     |
-| Land use                    | Structured environmental state                             |
-| Biodiversity                | Species richness, habitat diversity                        |
-| Climate                     | Rainfall, temperature                                      |
-| Human impact                | Pollution, deforestation                                   |
-| Conversational intelligence | Session-level `ConversationMemory`                         |
-| Clarification               | Missing-field questioning                                  |
-| Multi-metric reasoning      | Soil ↔ water, land ↔ biodiversity, deforestation ↔ habitat |
-| Scientific grounding        | Local scientific retrieval + web retrieval                 |
-| Recommendations             | Structured intervention engine                             |
-| Impacted metrics            | Included in recommendations                                |
-| Time horizon                | Included in recommendations                                |
-| Testing                     | Pytest                                                     |
-| CI/CD                       | GitHub Actions                                             |
-| Containerization            | Docker                                                     |
-
-The project is designed around the challenge's requirement for a knowledge-grounded reasoning system rather than a generic LLM-only chatbot.
-
----
-
-# 🚧 Current Scope & Future Improvements
-
-Potential extensions include:
-
-* Persistent conversational memory
-* Structured JSON input interface
-* Geographic coordinates and spatial reasoning
-* Larger scientific document corpus
-* Additional biodiversity datasets
-* Time-series environmental analysis
-* More detailed evidence-to-recommendation mapping
-* Confidence estimation
-* Production vector database
-* Cloud deployment
-* Automated Docker image publishing
-
-These are extensions beyond the current core implementation.
-
----
-
-# 👨‍💻 Author
-
-**Shitiz Kumar**
-
-AI Engineer focused on:
-
-* Artificial Intelligence
-* Machine Learning
-* Generative AI
-* Retrieval-Augmented Generation
-* AI Engineering
-* Environmental AI
-
-GitHub:
-
-https://github.com/shitizkumar
-
----
-
-# 📄 License
-
-This project was developed as an engineering challenge project for demonstration and evaluation purposes.
+The [demonstration script](docs/DEMO_SCRIPT.md) and [storyboard](docs/DEMO_STORYBOARD.md) document the recorded workflows and evidence boundaries.

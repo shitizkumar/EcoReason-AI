@@ -1,3 +1,5 @@
+from html import escape
+
 import streamlit as st
 
 from conversation import ConversationMemory
@@ -297,7 +299,7 @@ for message in st.session_state.messages:
             f"""
             <div class="chat-user">
                 <div class="chat-name">👤 You</div>
-                {message["content"]}
+                {escape(message["content"])}
             </div>
             """,
             unsafe_allow_html=True,
@@ -309,7 +311,7 @@ for message in st.session_state.messages:
             f"""
             <div class="chat-ai">
                 <div class="chat-name">🌿 EcoReason AI</div>
-                {message["content"]}
+                {escape(message["content"])}
             </div>
             """,
             unsafe_allow_html=True,
@@ -443,15 +445,18 @@ if user_input:
         evidence = []
 
         # Create retriever only when analysis is actually needed
-        if st.session_state.retriever is None:
-            st.session_state.retriever = ScientificRetriever()
-
-        retriever = st.session_state.retriever
+        if risks and st.session_state.retriever is None:
+            try:
+                st.session_state.retriever = ScientificRetriever()
+            except Exception:
+                # Keep the local assessment available when retrieval cannot start.
+                st.session_state.retriever = None
 
         for risk in risks:
-
             try:
-
+                retriever = st.session_state.retriever
+                if retriever is None:
+                    raise RuntimeError("Scientific retrieval could not start.")
                 result = retriever.retrieve_for_risk(risk)
 
                 evidence.append(
@@ -469,14 +474,13 @@ if user_input:
                     }
                 )
 
-            except Exception as error:
+            except Exception:
 
                 evidence.append(
                     {
                         "risk": risk["id"],
                         "research": (
-                            "Online scientific retrieval is temporarily "
-                            f"unavailable: {error}"
+                            "Scientific retrieval is unavailable."
                         ),
                         "vector_results": [],
                         "sources": [],
@@ -526,10 +530,10 @@ if user_input:
             f"variables and detected **{len(risks)} connected ecological "
             f"risk pattern(s)**: {', '.join(risk_names)}.\n\n"
             f"Recommended actions include: "
-            f"{'; '.join(recommendation_names)}.\n\n"
-            "I have also retrieved supporting scientific knowledge "
-            "from the local biodiversity knowledge base."
+            f"{'; '.join(recommendation_names)}."
         )
+        if any(item["vector_results"] for item in evidence):
+            ai_message += "\n\nLocal scientific excerpts are available with the results."
 
     st.session_state.messages.append(
         {
@@ -690,7 +694,7 @@ if analysis:
                         f"""
                         <div class="evidence-card">
 
-                            <strong>{vector["id"]}</strong>
+                            <strong>{escape(vector["id"])}</strong>
 
                             <br>
 
@@ -699,7 +703,7 @@ if analysis:
                             </span>
 
                             <p>
-                                {vector["text"][:900]}
+                                {escape(vector["text"][:900])}
                             </p>
 
                         </div>

@@ -1,0 +1,3 @@
+# Optional semantic indexing. The default API uses lightweight SQLite retrieval.
+faiss-cpu>=1.10,<2
+sentence-transformers>=4,<7

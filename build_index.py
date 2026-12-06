@@ -1,16 +1,12 @@
 from pathlib import Path
+import argparse
 import json
 
-import faiss
-import numpy as np
-from sentence_transformers import SentenceTransformer
+from rag_faiss import MINILM_MODEL
 
 BASE = Path(__file__).parent
 SOURCE_DIR = BASE / "knowledge"
 INDEX_DIR = SOURCE_DIR / "index"
-INDEX_DIR.mkdir(parents=True, exist_ok=True)
-
-MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 
 def load_documents():
@@ -29,9 +25,34 @@ def load_documents():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--knowledge", action="store_true", help="Ingest local API knowledge summaries and keyword index.")
+    mode.add_argument("--hybrid", action="store_true", help="Build the API index from a local model only.")
+    args = parser.parse_args()
+    if args.knowledge or args.hybrid:
+        from ecoreason_api.knowledge import create_knowledge
+        from ecoreason_api.settings import Settings
+
+        settings = Settings.from_environment()
+        store = create_knowledge(settings).store
+        if args.hybrid:
+            from ecoreason_api.knowledge_semantic import build_semantic_index
+
+            print(build_semantic_index(store, settings))
+        else:
+            with store.connect() as connection:
+                print(f"Indexed {connection.execute('SELECT COUNT(*) FROM chunks').fetchone()[0]} knowledge chunks.")
+        return
+
+    import faiss
+    import numpy as np
+    from sentence_transformers import SentenceTransformer
+
+    INDEX_DIR.mkdir(parents=True, exist_ok=True)
     documents = load_documents()
 
-    model = SentenceTransformer(MODEL_NAME)
+    model = SentenceTransformer(MINILM_MODEL)
 
     embeddings = model.encode(
         [doc["text"] for doc in documents],

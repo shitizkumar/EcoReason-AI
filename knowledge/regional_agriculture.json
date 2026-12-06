@@ -1,0 +1,761 @@
+{
+  "version": "india-regional-v1",
+  "districts": [
+    {
+      "state": "Tamil Nadu",
+      "district": "Coimbatore",
+      "crops": [
+        {
+          "name": "Maize",
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "June–July",
+              "irrigation_required": true
+            },
+            {
+              "season": "Rabi",
+              "months": "November–December or January–February",
+              "irrigation_required": true
+            },
+            {
+              "season": "Zaid",
+              "months": "April–May",
+              "irrigation_required": true
+            }
+          ],
+          "source": {
+            "title": "TNAU maize seasons and varieties",
+            "url": "https://agritech.tnau.ac.in/agriculture/agri_maize_season_varieties.html",
+            "publisher": "Tamil Nadu Agricultural University"
+          },
+          "rotation": "Consider groundnut followed by sunflower, then maize in a later sowing window.",
+          "intercrop": "Black gram",
+          "rotation_source": {
+            "title": "TNAU cropping patterns for the Western Zone",
+            "url": "https://agritech.tnau.ac.in/agriculture/agri_agrometeorology_croppingpattern_westernzone.html"
+          },
+          "intercrop_source": {
+            "title": "TNAU dryland intercropping examples",
+            "url": "https://www.agritech.tnau.ac.in/agriculture/agri_majorareas_dryland_agromeasures_intercropping.html"
+          }
+        },
+        {
+          "name": "Groundnut",
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "June–July",
+              "irrigation_required": false
+            },
+            {
+              "season": "Zaid",
+              "months": "April–May",
+              "irrigation_required": false
+            }
+          ],
+          "source": {
+            "title": "TNAU groundnut season and district table",
+            "url": "https://www.agritech.tnau.ac.in/agriculture/Crop-improvement%20-1.html",
+            "publisher": "Tamil Nadu Agricultural University"
+          },
+          "rotation": "Consider sunflower after the June–September groundnut crop, followed by maize.",
+          "intercrop": "Castor",
+          "rotation_source": {
+            "title": "TNAU cropping patterns for the Western Zone",
+            "url": "https://agritech.tnau.ac.in/agriculture/agri_agrometeorology_croppingpattern_westernzone.html"
+          },
+          "intercrop_source": {
+            "title": "TNAU dryland intercropping examples",
+            "url": "https://www.agritech.tnau.ac.in/agriculture/agri_majorareas_dryland_agromeasures_intercropping.html"
+          }
+        }
+      ]
+    },
+    {
+      "state": "Uttarakhand",
+      "district": "Haridwar",
+      "crops": [
+        {
+          "name": "Rice",
+          "source": {
+            "title": "Haridwar District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2013,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP/Uttarkhand/UKD2-Haridwar-31.3.2013.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Second week of June to second week of July",
+              "irrigation_required": true
+            }
+          ]
+        },
+        {
+          "name": "Groundnut",
+          "source": {
+            "title": "Haridwar District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2013,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP/Uttarkhand/UKD2-Haridwar-31.3.2013.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Second week of June to third week of July",
+              "irrigation_required": false
+            }
+          ]
+        },
+        {
+          "name": "Wheat",
+          "source": {
+            "title": "Haridwar District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2013,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP/Uttarkhand/UKD2-Haridwar-31.3.2013.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "Second week of November to fourth week of December",
+              "irrigation_required": true
+            }
+          ]
+        },
+        {
+          "name": "Mustard",
+          "source": {
+            "title": "Haridwar District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2013,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP/Uttarkhand/UKD2-Haridwar-31.3.2013.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "Second week of October to second week of November",
+              "irrigation_required": true
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        "The plan lists occasional drought, flooding and temperature extremes."
+      ],
+      "context_source": {
+        "title": "Haridwar District Agriculture Contingency Plan",
+        "publisher": "ICAR-CRIDA",
+        "publication_year": 2013,
+        "section": "1.13, district contingencies",
+        "url": "https://www.icar-crida.res.in/CP/Uttarkhand/UKD2-Haridwar-31.3.2013.pdf#page=5"
+      }
+    },
+    {
+      "state": "Punjab",
+      "district": "Ludhiana",
+      "crops": [
+        {
+          "name": "Cotton",
+          "source": {
+            "title": "Ludhiana District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP/Punjab/PAU%2C%20Ludhiana/PUNJAB%205-Ludhiana%2030.04.2011.pdf#page=7"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Second week of April to fourth week of May",
+              "irrigation_required": true
+            }
+          ]
+        },
+        {
+          "name": "Maize",
+          "source": {
+            "title": "Ludhiana District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP/Punjab/PAU%2C%20Ludhiana/PUNJAB%205-Ludhiana%2030.04.2011.pdf#page=7"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Fourth week of May to fourth week of June",
+              "irrigation_required": true
+            }
+          ]
+        },
+        {
+          "name": "Wheat",
+          "source": {
+            "title": "Ludhiana District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP/Punjab/PAU%2C%20Ludhiana/PUNJAB%205-Ludhiana%2030.04.2011.pdf#page=7"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "Fourth week of October to first week of December",
+              "irrigation_required": true
+            }
+          ],
+          "rotation": "Kharif mung bean followed by wheat and summer mung bean in the PAU organic cropping example.",
+          "rotation_source": {
+            "title": "PAU Rabi package of practices: mung bean, wheat and summer mung bean",
+            "url": "https://www.pau.edu/content/ccil/pf/pp_rabi.pdf#page=125",
+            "publisher": "Punjab Agricultural University",
+            "section": "Organic cropping systems"
+          }
+        }
+      ],
+      "constraints": [
+        "A KVK Samrala assessment documented waterlogging delaying Rabi sowing in low-lying areas."
+      ],
+      "context_source": {
+        "title": "KVK Samrala and PAU flood impact assessment in Ludhiana",
+        "url": "https://pau.edu/index.php?DO=viewEventDetail&_act=manageEvent&intID=11207",
+        "publisher": "Punjab Agricultural University and KVK Samrala",
+        "section": "Waterlogging and delayed Rabi sowing"
+      }
+    },
+    {
+      "state": "Haryana",
+      "district": "Karnal",
+      "crops": [
+        {
+          "name": "Sugarcane",
+          "source": {
+            "title": "Karnal District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP-2012/statewiseplans/Haryana%20%28Pdf%29/CCSHAU%2C%20Hisar/HAR4-Karnal-30-06-2011.pdf#page=6"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Mid-February to the end of March (spring planting, listed under Kharif)",
+              "irrigation_required": true
+            }
+          ]
+        },
+        {
+          "name": "Wheat",
+          "source": {
+            "title": "Karnal District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP-2012/statewiseplans/Haryana%20%28Pdf%29/CCSHAU%2C%20Hisar/HAR4-Karnal-30-06-2011.pdf#page=6"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "End of October to 15 November",
+              "irrigation_required": true
+            }
+          ]
+        },
+        {
+          "name": "Mustard",
+          "source": {
+            "title": "Karnal District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP-2012/statewiseplans/Haryana%20%28Pdf%29/CCSHAU%2C%20Hisar/HAR4-Karnal-30-06-2011.pdf#page=6"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "End of September to 20 October",
+              "irrigation_required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Rajasthan",
+      "district": "Kota",
+      "crops": [
+        {
+          "name": "Soybean",
+          "source": {
+            "title": "Kota District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/Rajastan/MPUA%26T%2C%20Udaipur/RAJ4-Kota-30-06-2011.pdf#page=6"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "First to third week of July",
+              "irrigation_required": false
+            },
+            {
+              "season": "Kharif",
+              "months": "First to third week of July",
+              "irrigation_required": true
+            }
+          ]
+        },
+        {
+          "name": "Maize",
+          "source": {
+            "title": "Kota District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/Rajastan/MPUA%26T%2C%20Udaipur/RAJ4-Kota-30-06-2011.pdf#page=6"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "First to third week of July",
+              "irrigation_required": false
+            },
+            {
+              "season": "Kharif",
+              "months": "Third week of June to third week of July",
+              "irrigation_required": true
+            }
+          ]
+        },
+        {
+          "name": "Wheat",
+          "source": {
+            "title": "Kota District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/Rajastan/MPUA%26T%2C%20Udaipur/RAJ4-Kota-30-06-2011.pdf#page=6"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "Fourth week of October to second week of November",
+              "irrigation_required": false
+            },
+            {
+              "season": "Rabi",
+              "months": "First to third week of November",
+              "irrigation_required": true
+            }
+          ]
+        },
+        {
+          "name": "Mustard",
+          "source": {
+            "title": "Kota District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/Rajastan/MPUA%26T%2C%20Udaipur/RAJ4-Kota-30-06-2011.pdf#page=6"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "Fourth week of September to second week of October",
+              "irrigation_required": false
+            },
+            {
+              "season": "Rabi",
+              "months": "October",
+              "irrigation_required": true
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        "The plan lists heat waves as regular and drought as occasional."
+      ],
+      "context_source": {
+        "title": "Kota District Agriculture Contingency Plan",
+        "publisher": "ICAR-CRIDA",
+        "publication_year": 2011,
+        "section": "1.13, district contingencies",
+        "url": "https://icar-crida.res.in/CP/Rajastan/MPUA%26T%2C%20Udaipur/RAJ4-Kota-30-06-2011.pdf#page=6"
+      }
+    },
+    {
+      "state": "Madhya Pradesh",
+      "district": "Dewas",
+      "crops": [
+        {
+          "name": "Soybean",
+          "source": {
+            "title": "Dewas District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2012,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/madhya%20pradesh/MP5-Dewas-26.6.2012.pdf#page=7"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Second fortnight of June",
+              "irrigation_required": false
+            }
+          ],
+          "rotation": "Soybean followed by wheat in the documented irrigated system.",
+          "rotation_source": {
+            "title": "Dewas District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2012,
+            "section": "2.1, contingency cropping systems",
+            "url": "https://icar-crida.res.in/CP/madhya%20pradesh/MP5-Dewas-26.6.2012.pdf#page=17"
+          },
+          "soil_compatibility": "The Malwa Plateau reference describes medium to deep Vertisols in its Dewas recommendation domain.",
+          "climate_suitability": "The documented production system is a semi-arid rainfed system.",
+          "suitability_source": {
+            "title": "Crop and Contingency Planning for Rainfed Regions of India",
+            "publisher": "ICAR-CRIDA and AICRPDA",
+            "url": "https://www.icar-crida.res.in/assets/img/Books/2008-09/Contingency.pdf#page=81",
+            "section": "3.2.1, Malwa Plateau soybean system"
+          },
+          "intercrop": "Soybean with pigeonpea in the Malwa Plateau normal-season system.",
+          "intercrop_source": {
+            "title": "Crop and Contingency Planning for Rainfed Regions of India",
+            "publisher": "ICAR-CRIDA and AICRPDA",
+            "url": "https://www.icar-crida.res.in/assets/img/Books/2008-09/Contingency.pdf#page=81",
+            "section": "3.2.1, Malwa Plateau soybean system"
+          }
+        },
+        {
+          "name": "Cotton",
+          "source": {
+            "title": "Dewas District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2012,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/madhya%20pradesh/MP5-Dewas-26.6.2012.pdf#page=7"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Second fortnight of June",
+              "irrigation_required": false
+            }
+          ]
+        },
+        {
+          "name": "Millets",
+          "source": {
+            "title": "Dewas District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2012,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/madhya%20pradesh/MP5-Dewas-26.6.2012.pdf#page=7"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Second fortnight of June for sorghum (jowar)",
+              "irrigation_required": false
+            }
+          ]
+        },
+        {
+          "name": "Chickpea",
+          "source": {
+            "title": "Dewas District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2012,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/madhya%20pradesh/MP5-Dewas-26.6.2012.pdf#page=7"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "First week of October",
+              "irrigation_required": false
+            },
+            {
+              "season": "Rabi",
+              "months": "Fourth week of October",
+              "irrigation_required": true
+            }
+          ]
+        },
+        {
+          "name": "Wheat",
+          "source": {
+            "title": "Dewas District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2012,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/madhya%20pradesh/MP5-Dewas-26.6.2012.pdf#page=7"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "First week of November",
+              "irrigation_required": true
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        "The plan lists occasional drought and heat waves."
+      ],
+      "context_source": {
+        "title": "Dewas District Agriculture Contingency Plan",
+        "publisher": "ICAR-CRIDA",
+        "publication_year": 2012,
+        "section": "1.13, district contingencies",
+        "url": "https://icar-crida.res.in/CP/madhya%20pradesh/MP5-Dewas-26.6.2012.pdf#page=7"
+      }
+    },
+    {
+      "state": "Maharashtra",
+      "district": "Nashik",
+      "crops": [
+        {
+          "name": "Millets",
+          "source": {
+            "title": "Nashik District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/Maharastra/MPKVV%2C%20Rahuri/MH7-NASIK%2031.03.2011.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Third to fourth week of June for pearl and finger millet",
+              "irrigation_required": false
+            }
+          ]
+        },
+        {
+          "name": "Maize",
+          "source": {
+            "title": "Nashik District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/Maharastra/MPKVV%2C%20Rahuri/MH7-NASIK%2031.03.2011.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Third week of June to second week of July",
+              "irrigation_required": false
+            }
+          ]
+        },
+        {
+          "name": "Rice",
+          "source": {
+            "title": "Nashik District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/Maharastra/MPKVV%2C%20Rahuri/MH7-NASIK%2031.03.2011.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Second to third week of June for lowland rainfed paddy",
+              "irrigation_required": false
+            }
+          ]
+        },
+        {
+          "name": "Onion",
+          "source": {
+            "title": "Nashik District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/Maharastra/MPKVV%2C%20Rahuri/MH7-NASIK%2031.03.2011.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Third week of July to second week of August",
+              "irrigation_required": false
+            },
+            {
+              "season": "Rabi",
+              "months": "Third week of September to second week of October",
+              "irrigation_required": true
+            }
+          ]
+        },
+        {
+          "name": "Wheat",
+          "source": {
+            "title": "Nashik District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2011,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://icar-crida.res.in/CP/Maharastra/MPKVV%2C%20Rahuri/MH7-NASIK%2031.03.2011.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "First fortnight of November",
+              "irrigation_required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Hardoi",
+      "crops": [
+        {
+          "name": "Rice",
+          "source": {
+            "title": "Hardoi District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2014,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP-2012/statewiseplans/Uttar%20Pradesh/UP46-Hardoi-26.07.14.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Third week of June to end of July",
+              "irrigation_required": false
+            }
+          ]
+        },
+        {
+          "name": "Maize",
+          "source": {
+            "title": "Hardoi District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2014,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP-2012/statewiseplans/Uttar%20Pradesh/UP46-Hardoi-26.07.14.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Third week of June to second week of July",
+              "irrigation_required": false
+            }
+          ]
+        },
+        {
+          "name": "Groundnut",
+          "source": {
+            "title": "Hardoi District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2014,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP-2012/statewiseplans/Uttar%20Pradesh/UP46-Hardoi-26.07.14.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Kharif",
+              "months": "Last week of June to second week of July",
+              "irrigation_required": false
+            }
+          ]
+        },
+        {
+          "name": "Wheat",
+          "source": {
+            "title": "Hardoi District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2014,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP-2012/statewiseplans/Uttar%20Pradesh/UP46-Hardoi-26.07.14.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "Third week of November to end of December",
+              "irrigation_required": true
+            }
+          ]
+        },
+        {
+          "name": "Mustard",
+          "source": {
+            "title": "Hardoi District Agriculture Contingency Plan",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2014,
+            "section": "1.12, normal sowing calendar",
+            "url": "https://www.icar-crida.res.in/CP-2012/statewiseplans/Uttar%20Pradesh/UP46-Hardoi-26.07.14.pdf#page=5"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "Second week of October to first week of November",
+              "irrigation_required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "Uttar Pradesh",
+      "district": "Agra",
+      "constraints": [
+        "The district plan flags potato blight risk during cold conditions."
+      ],
+      "context_source": {
+        "title": "Agra District Agriculture Contingency Plan",
+        "url": "https://icar-crida.res.in/CP/Uttar_Pradesh/UP43-Agra-26.07.14.pdf#page=16",
+        "publisher": "ICAR-CRIDA",
+        "publication_year": 2014,
+        "section": "2.4, potato under cold waves"
+      },
+      "crops": [
+        {
+          "name": "Potato",
+          "source": {
+            "title": "Agra District Agriculture Contingency Plan",
+            "url": "https://icar-crida.res.in/CP/Uttar_Pradesh/UP43-Agra-26.07.14.pdf#page=16",
+            "publisher": "ICAR-CRIDA",
+            "publication_year": 2014,
+            "section": "2.4, documented potato crop"
+          },
+          "windows": [
+            {
+              "season": "Rabi",
+              "months": "First week of October for the main plains crop",
+              "irrigation_required": null,
+              "source": {
+                "title": "Potato planting practices for the Uttar Pradesh plains",
+                "url": "https://nhb.gov.in/pdf/vegetable/potato/pot010.pdf#page=1",
+                "publisher": "National Horticulture Board",
+                "section": "Planting"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "organic_carbon_bands": {
+    "Punjab": {
+      "medium_min_percent": 0.4,
+      "medium_max_percent": 0.75,
+      "source": {
+        "title": "PAU package of practices for Rabi crops, soil test-based recommendations",
+        "url": "https://www.pau.edu/content/ccil/pf/pp_rabi.pdf#page=112",
+        "publisher": "Punjab Agricultural University",
+        "section": "Organic carbon as an indicator of nitrogen availability"
+      }
+    }
+  }
+}

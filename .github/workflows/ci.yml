@@ -23,7 +23,7 @@ jobs:
         run: |
           python --version
           python -m pip install --upgrade pip
-          python -m pip install pydantic pytest
+          python -m pip install -r requirements-test.txt
 
       - name: Verify test environment
         run: |
@@ -34,3 +34,28 @@ jobs:
       - name: Run tests
         run: |
           python -m pytest -q
+
+  frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install locked frontend dependencies
+        run: npm ci
+
+      - name: Lint frontend
+        run: npm run lint
+
+      - name: Test frontend
+        run: npm test
+
+      - name: Build frontend
+        run: npm run build

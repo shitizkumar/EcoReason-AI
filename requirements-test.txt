@@ -1,0 +1,3 @@
+-r requirements-api.txt
+-r requirements-geo.txt
+pytest>=8,<10

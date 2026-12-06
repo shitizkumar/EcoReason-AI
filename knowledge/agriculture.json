@@ -1,0 +1,85 @@
+[
+  {
+    "id": "district-contingency",
+    "title": "District agriculture contingency plans",
+    "publisher": "ICAR-CRIDA",
+    "url": "https://www.icar-crida.res.in/ccp.html",
+    "en": "ICAR-CRIDA district agriculture contingency plans collect local rainfall patterns, major soils, irrigation, crops and sowing windows. Consult the district plan for delayed monsoon, drought or unusually heavy rain, and distinguish rainfed fields from irrigated fields.",
+    "hi": "आईसीएआर-क्रिडा की जिला कृषि आकस्मिक योजनाओं में स्थानीय वर्षा, मिट्टी, सिंचाई, फसल और बुवाई का समय दिया जाता है। मानसून की देरी, सूखा या अत्यधिक बारिश होने पर अपने जिले की योजना देखें और बारानी तथा सिंचित खेतों को अलग समझें।"
+  },
+  {
+    "id": "kharif-advisories",
+    "title": "Kharif agro-advisories for farmers, 2025",
+    "publisher": "ICAR",
+    "url": "https://icar.gov.in/sites/default/files/Circulars/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf#page=11",
+    "en": "ICAR compiled region-specific Kharif agro-advisories for 2025 with material from agricultural research institutes, universities and Krishi Vigyan Kendras. Check the date and local applicability before using an advisory for another season.",
+    "hi": "आईसीएआर ने कृषि संस्थानों, विश्वविद्यालयों और कृषि विज्ञान केंद्रों की मदद से 2025 की खरीफ कृषि सलाह संकलित की। दूसरे मौसम के लिए सलाह लेने से पहले प्रकाशन वर्ष और स्थानीय उपयुक्तता जांचें।"
+  },
+  {
+    "id": "tn-soil-rating",
+    "title": "Tamil Nadu soil fertility ratings",
+    "publisher": "Tamil Nadu Agricultural University",
+    "url": "https://agritech.tnau.ac.in/pdf/2.pdf#page=3",
+    "region": "Tamil Nadu",
+    "en": "Tamil Nadu soil test ratings classify organic carbon and available nitrogen, phosphorus and potassium. Phosphorus thresholds differ between Olsen and Bray laboratory extraction methods. Compare only compatible laboratory methods and units before interpreting nutrient status.",
+    "hi": "तमिलनाडु मिट्टी परीक्षण रेटिंग में जैविक कार्बन और उपलब्ध नाइट्रोजन, फास्फोरस तथा पोटैशियम का वर्गीकरण है। फास्फोरस के लिए ओल्सन और ब्रे जांच विधियों की सीमाएं अलग हैं। मिट्टी के पोषक तत्वों की तुलना समान परीक्षण विधि और इकाई में करें।"
+  },
+  {
+    "id": "maize-coimbatore",
+    "title": "Maize sowing windows in Tamil Nadu",
+    "publisher": "Tamil Nadu Agricultural University",
+    "url": "https://agritech.tnau.ac.in/agriculture/agri_maize_season_varieties.html",
+    "region": "Coimbatore, Tamil Nadu",
+    "en": "TNAU lists June–July maize sowing for the Western Zone, including Coimbatore. The portal distinguishes irrigated maize windows from rainfed conditions. Match planting month and irrigation availability to the local maize calendar.",
+    "hi": "तमिलनाडु कृषि विश्वविद्यालय कोयंबटूर सहित पश्चिमी क्षेत्र में जून–जुलाई की मक्का बुवाई सूचीबद्ध करता है। सिंचित और बारानी मक्का की बुवाई के समय अलग हो सकते हैं। स्थानीय कैलेंडर और सिंचाई की उपलब्धता जांचें।"
+  },
+  {
+    "id": "groundnut-coimbatore",
+    "title": "Groundnut seasons and districts",
+    "publisher": "Tamil Nadu Agricultural University",
+    "url": "https://www.agritech.tnau.ac.in/agriculture/Crop-improvement%20-1.html",
+    "region": "Coimbatore, Tamil Nadu",
+    "en": "The TNAU groundnut table lists Coimbatore among the districts with April–May and June–July sowing windows. Local sowing dates and varieties matter when assessing groundnut suitability.",
+    "hi": "तमिलनाडु कृषि विश्वविद्यालय की मूंगफली तालिका में कोयंबटूर के लिए अप्रैल–मई और जून–जुलाई की बुवाई अवधि दी गई है। उपयुक्तता की जांच करते समय स्थानीय बुवाई समय और किस्म देखें।"
+  },
+  {
+    "id": "rice-disease",
+    "title": "Rice field-school disease guidance",
+    "publisher": "Tamil Nadu Agricultural University",
+    "url": "https://www.agritech.tnau.ac.in/kvk/FFS_Guide_Rice.pdf#page=44",
+    "en": "The rice field-school guide documents rice blast and bacterial leaf blight as distinct rice diseases. Use field scouting and expert verification to distinguish suspected disease from other types of plant stress.",
+    "hi": "धान की किसान पाठशाला मार्गदर्शिका में धान का ब्लास्ट और जीवाणु पत्ती झुलसा अलग रोग बताए गए हैं। खेत में निरीक्षण करें और रोग की पुष्टि के लिए कृषि विशेषज्ञ की सलाह लें।"
+  },
+  {
+    "id": "effective-rainfall",
+    "title": "Effective rainfall and irrigation planning",
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/s2022e/s2022e08.htm",
+    "en": "Irrigation planning accounts for effective rainfall and crop water need. Some rainfall becomes runoff or drains below the roots; total rainfall therefore differs from water available to the crop. Check local field conditions before scheduling irrigation.",
+    "hi": "सिंचाई की योजना में प्रभावी वर्षा और फसल की जल आवश्यकता देखें। बारिश का कुछ पानी बह जाता है या जड़ों के नीचे चला जाता है। इस कारण कुल वर्षा और फसल को उपलब्ध पानी अलग होते हैं।"
+  },
+  {
+    "id": "mandi-prices",
+    "title": "Daily AGMARKNET mandi prices",
+    "publisher": "Open Government Data Platform India",
+    "url": "https://data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi",
+    "en": "The AGMARKNET catalog provides daily minimum, maximum and modal wholesale mandi prices. Compare the same commodity, variety, mandi, and arrival date. Check data availability and distinguish reported market prices from assumptions.",
+    "hi": "एगमार्कनेट में मंडी के दैनिक न्यूनतम, अधिकतम और मोडल थोक भाव दर्ज होते हैं। एक ही फसल, किस्म, मंडी और आवक तारीख के भाव की तुलना करें।"
+  },
+  {
+    "id": "sentinel-surface-reflectance",
+    "title": "Sentinel-2 Level-2A surface reflectance",
+    "publisher": "Copernicus",
+    "url": "https://sentiwiki.copernicus.eu/web/s2-products",
+    "en": "Sentinel-2 Level-2A provides bottom-of-atmosphere surface reflectance and a scene classification layer. Check the product metadata for the quantification and radiometric offset before calculating indices such as NDVI or EVI. Exclude cloud and shadow pixels when the classification supports it.",
+    "hi": "सेंटिनल-2 स्तर 2A में सतही परावर्तन और दृश्य वर्गीकरण उपलब्ध हैं। एनडीवीआई या ईवीआई की गणना से पहले उत्पाद का स्केल और रेडियोमेट्रिक ऑफसेट देखें। बादल और छाया वाले पिक्सेल हटाएं।"
+  },
+  {
+    "id": "integrated-pest-management",
+    "title": "Integrated pest management",
+    "publisher": "FAO",
+    "url": "https://www.fao.org/pest-and-pesticide-management/ipm/integrated-pest-management/en/",
+    "en": "Integrated pest management combines monitoring, prevention and cultural, biological or other appropriate controls. Confirm the cause of visible symptoms before selecting an intervention, and use locally appropriate extension advice.",
+    "hi": "समेकित कीट प्रबंधन में निगरानी, रोकथाम और उपयुक्त जैविक या खेती आधारित उपाय शामिल हैं। उपचार चुनने से पहले लक्षणों का कारण जांचें और स्थानीय कृषि सलाह लें।"
+  }
+]
